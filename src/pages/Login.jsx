@@ -85,6 +85,11 @@ export default function Test4({ showToggle = true, type = 'password' }) {
                                 </div>
                             </div>
 
+                            <div>
+                                <input type="" name="" id="" />
+                                <p className='text-xs'>I agree to the Terms & Privacy Policy and auto-listing my CGPA/SGPA on the Leaderboard.</p>
+                            </div>
+
                             <h1 className='text-center text-sm font-dot z-9 absolute mt-2 text-accent'>For ERROR!</h1>
                         </div>
 

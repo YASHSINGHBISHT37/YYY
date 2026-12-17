@@ -1,7 +1,8 @@
-import React, { useState } from 'react'
+import React, { act, useState } from 'react'
 import Top3 from '../components/leaderboard/Top3'
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/motion-primitives/accordion'
 import SelectProfileImg from '../components/leaderboard/SelectProfileImg'
+import { div } from 'motion/react-client';
 // import { BorderTrail } from './components/motion-primitives/border-trail'
 
 
@@ -79,6 +80,23 @@ export default function Leaderboard() {
         { name: 'Rank', sub: std.rank },
     ];
 
+    const subjects = [
+        { paperCode: "BCA-202T", subjectName: "OPERATING SYSTEMS", credits: 4, internal: 37, external: 51, total: 88, grade: "A+" },
+        { paperCode: "BCA-204T", subjectName: "SOFTWARE TESTING", credits: 4, internal: 40, external: 52, total: 92, grade: "O" },
+        { paperCode: "BCA-212T", subjectName: "INTRODUCTION TO DATA SCIENCE", credits: 4, internal: 32, external: 51, total: 83, grade: "A+" },
+        { paperCode: "BCA-222T", subjectName: "DIGITAL MARKETING", credits: 3, internal: 35, external: 57, total: 92, grade: "O" },
+        { paperCode: "BCA-232", subjectName: "INTRODUCTION TO LOGIC AND CRITICAL THINKING", credits: 2, internal: 38, external: 43, total: 81, grade: "A+" },
+        { paperCode: "BCA-234", subjectName: "HEALTH AND WELLNESS, YOGA EDUCATION AND SPORTS AND FITNESS", credits: 2, internal: null, external: 92, total: 92, grade: "O" },
+        { paperCode: "BCA-202P", subjectName: "OPERATING SYSTEMS LAB", credits: 1, internal: 36, external: 44, total: 80, grade: "A+" },
+        { paperCode: "BCA-202P", subjectName: "OPERATING SYSTEMS LAB", credits: 1, internal: 36, external: 44, total: 80, grade: "A+" },
+        { paperCode: "BCA-202P", subjectName: "OPERATING SYSTEMS LAB", credits: 1, internal: 36, external: 44, total: 80, grade: "A+" },
+        { paperCode: "BCA-202P", subjectName: "OPERATING SYSTEMS LAB", credits: 1, internal: 36, external: 44, total: 80, grade: "A+" },
+        { paperCode: "BCA-202P", subjectName: "OPERATING SYSTEMS LAB", credits: 1, internal: 36, external: 44, total: 80, grade: "A+" },
+        { paperCode: "BCA-212P", subjectName: "DATA SCIENCE LAB", credits: 2, internal: 30, external: 46, total: 76, grade: "A+" }
+    ]
+
+    const [active, setActive] = useState(false)
+
     return (
         <div className='w-full min-h-screen py-30 flex justify-center'>
 
@@ -100,6 +118,87 @@ export default function Leaderboard() {
                 </div>
 
                 {/* <SelectProfileImg /> */}
+
+
+                {active && (
+                    <div onClick={() =>setActive(false)} className='fixed top-0 left-0 border w-full h-screen flex items-center justify-center z-99 backdrop-blur-xs bg-text/50 '>
+                        <div className='borde border-border-10 p-4 rounded-3xl bg-bg backdrop-blur-2xl w-4xl max-h-140 relative z-999999999 flex flex-col gap-4 overflow-scroll scrollbar-hide'>
+                            <i onClick={() => setActive(false)} className='ph ph-x text-muted-text text-xl fixed top-4 right-4 cursor-pointer active:scale-68 transition-all ease-in-out'></i>
+                            <div className="w-full aspect-square -z-1 bg-[#fe330a] absolute bottom-110 rounded-full -left-0 blur-[14vh] group-hover:top-10 group-data-[expanded]:top-10 transition-all duration-200 ease-in-out"></div>
+
+                            <div className='flex justify-between mt-2 px-6 pl-4'>
+
+                                <div className=' flex-1 flex flex-col justify-between'>
+                                    <div className=''>
+                                        <div className='flex flex-col items-start mb-1'>
+                                            <span className='text-3xl font-dot font-bold relative z-2 uppercase tracking-tight'>Athira Shaji</span>
+                                        </div>
+
+                                        <p className='text-sm tracking-tight text-black/50 leading-4 transition-all ease-in-out duration-300 relative z-2'>Institute of Innovation in Technology and Management</p>
+                                        <p className='text-sm tracking-tight text-black/50 leading-4 transition-all ease-in-out duration-300 relative z-2'>Bacholor of Computer Application</p>
+                                    </div>
+
+                                    <div className='flex items-center gap-2'>
+                                        {['All', 'Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Sem 6', 'Sem 7', 'sem 8', 'sem 9'].map((item) => (
+                                            <div className='border active:scale-90 transition-all ease-in-out text-sm p-1 cursor-pointer px-2 font-dot uppercase bg-[#E5E9F7] border-border-10 rounded-xl'>
+                                                <p className=''>{item}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className=' flex items-center justify-center flex-col'>
+                                    <div className='w-26 aspect-square flex items-center justify-center overflow-hidden relative'>
+                                        <img src='/profile/girl-3.png' />
+                                    </div>
+
+                                    <div className='flex items-end'>
+                                        <span className='text-2xl font-bold font-dot'>8.81</span>
+                                        <span className='text-xs font-dot text-muted-text tracking-tighter p-1'>SGPA</span>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div className='w-full rounded-2xl border border-border-10 bg-[#E5E9F7] flex- h-auto overflow-clip relative z-9999'>
+                                <div className={`grid grid-cols-[0.6fr_3fr_0.3fr_0.3fr_0.3fr_0.2fr_0.3fr] gap-2 bg-[#DEE2EF] font-bold text-sm text-text-muted p-2  px-3`}>
+                                    <h1 className='pl-1'>Paper Code</h1>
+                                    <h1>Subject Name</h1>
+                                    <h1 className="text-center">Cedits</h1>
+                                    <h1 className="text-center">Internal</h1>
+                                    <h1 className="text-center">External</h1>
+                                    <h1 className="text-center">Total</h1>
+                                    <h1 className="text-center">Grade</h1>
+                                </div>
+
+                                {subjects.map((item, index) => (
+                                    <div key={index} className={`grid text-xs grid-cols-[0.6fr_3fr_0.32fr_0.3fr_0.3fr_0.2fr_0.3fr] gap-2 items-center py-2 px-3 border-t border-border-20 hover:bg-black/10`}>
+                                        <h1 className="pl-3">{item.paperCode}</h1>
+                                        <h1 className="font-semibold">{item.subjectName}</h1>
+                                        <h1 className="text-center text-text-muted">{item.credits}</h1>
+                                        <h1 className="text-center text-text-muted">{item.internal ?? '-'}</h1>
+                                        <h1 className="text-center text-text-muted">{item.external}</h1>
+                                        <h1 className="text-center font-bold">{item.total}</h1>
+                                        <div className="flex justify-center">
+                                            <span
+                                                className={`font-bold px- text-xs rounded ${item.grade === 'O'
+                                                    ? 'bg-yellow-60 text-yellow-300'
+                                                    : 'text-green-900'
+                                                    }`}
+                                            >
+                                                {item.grade}
+                                            </span>
+                                        </div>
+                                    </div>
+                                ))}
+
+                            </div>
+
+                        </div>
+                    </div>
+                )}
+
+
 
                 <div className='flex flex-col items-center justify-center mt-30'>
                     <div>
@@ -150,6 +249,7 @@ export default function Leaderboard() {
                                             ))}
                                         </div>
                                     )}
+
                                 </div>
 
                                 {/* Program Dropdown */}
@@ -234,16 +334,20 @@ export default function Leaderboard() {
                         </div>
                     </div>
 
+                    <div onClick={() => setActive(true)}>press</div>
+
                     {/* Leaderboard */}
                     <Accordion className='flex flex-col items-center gap-2 w-5xl'>
+
 
                         {filteredStudents.map((std, i) => (
                             <AccordionItem
                                 key={std.enrollmentNo}
                                 value={std.enrollmentNo}
+                                onClick={() => setActive(true)}
                                 className='border border-black/20 rounded-3xl w-full hover:scale-104 data-[expanded]:scale-104 data-[expanded]:my-1 bg-black/3 pt-3 px-4 transition-all ease-in-out duration-300 cursor-pointer group backdrop-blur-lg relative'>
 
-                                <AccordionTrigger className='flex justify-between w-full mb-3 cursor-pointer'>
+                                <AccordionTrigger className='flex justify-between w-full mb-3 cursor-pointer '>
                                     <div className='flex items-center gap-3'>
                                         <div className='w-10 h-10 rounded-full border border-black/20 bg-bg flex items-center justify-center overflow-hidden relative'>
                                             <h1 className='text-[4vh] font-dot font-bold relative z-2'>{std.rank}</h1>

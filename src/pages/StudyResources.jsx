@@ -59,13 +59,13 @@ export default function StudyResources() {
                     </div>
                 </div>
 
-                <div className='mt-6 grid grid-cols-5 gap-2'>
+                <div className='mt-6 grid grid-cols-5 gap-2.5'>
                     {filteredPrograms.map((item, j) => (
                         <div
                             onClick={() => { setSelectedProgram(item); setChoose(true) }}
                             key={item.code}
                             style={{ animationDelay: debouncedSearch ? `${j * 20}ms` : '0ms' }}
-                            className='overflow-hidden border border-black/20 h-30 flex flex-col justify-between rounded-xl p-4 pb-3 bg-muted-bg relative backdrop-blur-lg cursor-pointer group animate-fade-in'
+                            className='overflow-hidden border border-border-10 h-30 flex flex-col justify-between rounded-xl p-4 pb-3 bg-muted-bg relative backdrop-blur-lg cursor-pointer group animate-fade-in'
                         >
                             <h1 className='text-4xl font-dot font-bold relative z-2'>{item.code}</h1>
                             <p className='text-sm tracking-tighter text-muted-text leading-4 transition-all ease-in-out duration-300 relative z-2'>{item.name}</p>

@@ -35,7 +35,7 @@ export default function ResultDetails() {
             {semMarks.map((item) => (
                 <div key={item.label} className="w-full group flex flex-col borde justify-center gap-1 items-center py-2">
                     <p className="uppercase pb-2 relative z-9 font-bold tracking-tighter">{item.label}</p>
-                    <h1 className="text-5xl md:text-7xl font-bold relative z-9 tracking-tight uppercase font-dot text-[#fe330a]/90">
+                    <h1 className="text-5xl md:text-7xl font-bold relative z-9 tracking-tight uppercase font-dot text-accent/90">
                         {item.value}
                         {item.outOf && (
                             <span className='text-c md:text-xl font-normal tracking-normal text-muted-text/50'>{item.outOf}</span>

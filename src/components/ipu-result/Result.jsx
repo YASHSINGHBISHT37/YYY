@@ -24,7 +24,6 @@ export default function Result() {
         { label: "Program", value: std.program ?? "—", code: '020' },
     ]
 
-
     return (
         <div className='w-full px-4 min-h-full flex md:items-center md:justify-center bg-bg text-text flex-col'>
             <div className="md:w-7xl py-28 flex flex-col gap-8 md:gap-6 w-full">
@@ -38,7 +37,7 @@ export default function Result() {
                             {/* BTN */}
                             <div className='flex items-center justify-center gap-2 tracking-tight text-sm relative'>
                                 <div className='flex items-center gap-3 border backdrop-blur overflow-hidden border-border-20 group rounded-xl bg-muted-bg p-1.5 px-4 pr-6 cursor-pointer relative hover:scale-106 transition-all ease-in-out duration-250'>
-                                    <i class="ph ph-arrow-left text-lg"></i>
+                                    <i className="ph ph-arrow-left text-lg"></i>
                                     <h1 className=' relative z-1'>Logout</h1>
                                     <div className="w-full aspect-square bg-accent/90 fixed top-16 rounded-full left-0 blur-[1vh] group-hover:top-5 transition-all duration-350 ease-in-out"></div>
                                 </div>
@@ -46,7 +45,7 @@ export default function Result() {
                                 <div className='flex items-center gap-3 border backdrop-blur overflow-hidden border-border-20 group rounded-xl bg-muted-bg p-1.5 px-4 pl-5 cursor-pointer relative hover:scale-106 transition-all ease-in-out duration-250'>
                                     <i className="ph ph-download-simple text-lg"></i>
                                     <h1 className=' relative z-1'>Export PDF</h1>
-                                    <i class="ph ph-caret-down text-lg"></i>
+                                    <i className="ph ph-caret-down text-lg"></i>
                                     <div className="w-full aspect-square bg-accent/90 fixed bottom-16 rounded-full left-0 blur-[1vh] group-hover:bottom-4 transition-all duration-350 ease-in-out"></div>
                                 </div>
 
@@ -125,7 +124,7 @@ export default function Result() {
                 {!isOverAll && (
                     <div className='md:flex md:flex-row flex-col flex items-center justify-between w-full h-100 gap-3'>
                         {/* <SemStats /> */}
-                        <MyBar/>
+                        <MyBar />
                         <GradeDistribution />
                     </div>
                 )}
