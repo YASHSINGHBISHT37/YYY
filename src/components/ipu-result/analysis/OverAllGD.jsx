@@ -1,52 +1,176 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
+import { ResponsiveLine } from '@nivo/line'
 
 export default function OverAllGD() {
+
+    const [isDark, setIsDark] = useState(() =>
+        document.documentElement.classList.contains('dark')
+    )
+
+    useEffect(() => {
+        const observer = new MutationObserver(() => {
+            setIsDark(document.documentElement.classList.contains('dark'))
+        })
+
+        observer.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['class'],
+        })
+
+        return () => observer.disconnect()
+    }, [])
+
+    const accent = isDark ? '#1447E6' : '#FE330A'
+
     const GD = [
-        { name: 'Subjects counted', is: '38' },
+        { name: 'Subjects Counted', is: '38' },
         { name: 'Pass Rate', is: '77.7' },
-        { name: 'Top grades (O/A+)', is: '100%' },
+        { name: 'Top Grades (O/A+)', is: '100%' },
         { name: 'Most Common', is: 'A+ (4)' },
     ]
 
     const grade = [
-        { name: 'A+', sub: '9', perc: '38' },
-        { name: 'B', sub: '7', perc: '80' },
-        { name: 'C', sub: '22', perc: '80' },
-        { name: 'D', sub: '7', perc: '47' },
+        { name: 'A+', sub: 22, perc: 38 },
+        { name: 'B', sub: 22, perc: 80 },
+        { name: 'C', sub: 22, perc: 80 },
+        { name: 'D', sub: 7, perc: 47 },
     ]
+
+    const data = [
+        {
+            id: 'Subjects',
+            data: grade.map((item) => ({
+                x: item.name,
+                y: item.sub,
+            })),
+        },
+    ]
+
     return (
-        <div className='border border-border-20 w-1/2 rounded-3xl h-full bg-muted-bg p-5 px-6'>
-            <div className='mb-6'>
-                <h1 className='font-bold font-dot tracking-tighter text-3xl capitalize'>Grade Distribution</h1>
+        <div className='w-full md:w-1/2 min-w-0 h-full'>
+
+            {/* Heading */}
+            <div className='mb-4'>
+                <h1 className='font-bold font-dot tracking-tight text-3xl capitalize'>Overall Grade</h1>
+                <p className='text-xs md:text-sm text-muted-text'>Breakdown of grades for this semester</p>
             </div>
 
-            <div className='grid grid-cols-2 gap-3'>
+            {/* Statistics */}
+            {/* <div className='grid grid-cols-2 gap-3'>
                 {GD.map((item, i) => (
-                    <div key={i} className='px-4 text-sm border border-border-20 p-3 rounded-2xl bg-bg gap-1 flex flex-col'>
+                    <div key={i} className='px-4 text-sm border border-border-20 p-3 rounded-2xl bg-bg gap-1 flex flex-col bg-muted-bg'>
                         <h1 className='text-muted-text text-xs capitalize'>{item.name}</h1>
                         <p className='font-bold font-dot'>{item.is}</p>
                     </div>
                 ))}
-            </div>
+            </div> */}
 
-            <div className='grid grid-rows-4 mt-3 px-4'>
-                {grade.map((item, i) => (
-                    <div key={i} className='flex px-2 items-center justify-between text-sm gap-4'>
-                        <h1 className='capitalize font-bold w-6'>{item.name}</h1>
+            {/* Line Chart */}
+            <div className='w-full h-55 md:h-65 mt-4'>
+                <ResponsiveLine
+                    data={data}
+                    margin={{ top: 20, right: 20, bottom: 30, left: 30 }}
+                    colors={[accent]}
+                    xScale={{ type: 'point' }}
+                    yScale={{
+                        type: 'linear',
+                        min: 0,
+                        max: 'auto',
+                        stacked: false,
+                        reverse: false,
+                    }}
 
-                        <div className='h-2.5 border border-border-10 w-full bg-bg rounded-full overflow-hidden'>
-                            {/* <div className='h-full rounded-full bg-linear-to-r w-1/2 from-accent/50 via-muted-bg to-accent'></div> */}
-                            <div className='h-full rounded-full bg-linear-to-r w-1/2 bg-accent'></div>
+                    curve="monotoneX"
+                    lineWidth={2.5}
+
+                    enableArea={true}
+                    areaOpacity={1}
+
+                    defs={[
+                        {
+                            id: 'gradeAreaGradient',
+                            type: 'linearGradient',
+                            colors: [
+                                { offset: 0, color: accent, opacity: 0.5 },
+                                { offset: 50, color: accent, opacity: 0.15 },
+                                { offset: 100, color: accent, opacity: 0 },
+                            ],
+                        },
+                    ]}
+
+                    fill={[
+                        { match: '*', id: 'gradeAreaGradient' },
+                    ]}
+
+                    enablePoints={true}
+                    pointSize={8}
+                    pointColor={accent}
+                    pointBorderWidth={2}
+                    pointBorderColor={isDark ? '#121212' : '#ffffff'}
+
+                    enableGridX={false}
+                    enableGridY={true}
+                    gridYValues={5}
+
+                    axisBottom={{
+                        tickSize: 0,
+                        tickPadding: 10,
+                    }}
+
+                    axisLeft={{
+                        tickSize: 0,
+                        tickPadding: 8,
+                        tickValues: 5,
+                    }}
+
+                    axisTop={null}
+                    axisRight={null}
+
+                    enableCrosshair={true}
+                    crosshairType="x"
+                    enableTouchCrosshair={true}
+                    useMesh={true}
+
+                    animate={true}
+                    motionConfig="gentle"
+
+                    tooltip={({ point }) => (
+                        <div className='bg-bg/70 text-text border border-border-20 rounded-xl px-3 py-2 shadow-lg backdrop-blur-sm flex items-center gap-2 w-max whitespace-nowrap'>
+                            <div className='w-2 h-2 rounded-full shrink-0' style={{ backgroundColor: accent }} />
+                            <p className='text-sm'>Grade - {point.data.xFormatted}</p>
+                            <p className='text-sm text-muted-text'>{point.data.yFormatted} Papers</p>
                         </div>
+                    )}
 
-                        <div className='font-dot w-20 text-muted-text text-right flex text-xs items-center justify-end gap-1'>
-                            <p>{item.sub}</p>
-                            <div className='w-1 h-1 bg-accent/90 rounded-full'></div>
-                            <p>{item.perc}%</p>
-                        </div>
-
-                    </div>
-                ))}
+                    theme={{
+                        background: 'transparent',
+                        text: {
+                            fill: isDark ? '#aaa' : '#555',
+                            fontSize: 12,
+                            fontFamily: 'dot',
+                        },
+                        axis: {
+                            ticks: {
+                                text: {
+                                    fill: isDark ? '#888' : '#666',
+                                },
+                            },
+                        },
+                        grid: {
+                            line: {
+                                stroke: isDark ? '#ffffff15' : '#00000015',
+                                strokeDasharray: '3 3',
+                            },
+                        },
+                        crosshair: {
+                            line: {
+                                stroke: accent,
+                                strokeWidth: 1,
+                                strokeDasharray: '5 5',
+                            },
+                        },
+                    }}
+                />
             </div>
 
         </div>

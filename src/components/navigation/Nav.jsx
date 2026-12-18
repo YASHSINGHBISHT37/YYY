@@ -44,7 +44,9 @@ export default function Nav() {
 
     return (
         <nav className="w-full fixed left-0 top-0 flex items-center justify-between px-4 p-2 md:p-2 md:px-7 z-999999 text-text bg-bg">
-            <img src="/favicon/favicon.ico" className="w-[5vh] aspect-square relative" />
+            {/* <img src="/favicon/favicon.ico" className="w-[5vh] aspect-square relative" /> */}
+            {/* <img src="/s.png" className="w-[5vh] aspect-square relative" /> */}
+            <img src="/1.png" className="w-[5vh] aspect-square relative" />
 
             <div className="hidden md:flex items-center justify-center gap-4">
                 {navItems.map((item) => (
@@ -78,42 +80,36 @@ export default function Nav() {
                 <i className='ph ph-list text-2xl'></i>
             </div>
 
-            <div className='w-full h-full -z-1 fixed left-0 top-0 flex items-end pb-4 justify-center gap-2 hidden '>
-                <div className=' -z-1 border border-border-10 flex items- bg-muted-bg backdrop-blur-xs rounded-full p-0.5'>
+            <div className='w-full h-full -z-1 fixed left-0 top-0 flex items-end pb- justify-center gap-2  hidden'>
+                {/* <div className=' -z-1 border border-border-10 flex items- bg-muted-bg backdrop-blur-xs rounded-full p-0.5'>
                     {navItemsP.slice(0, 1).map((item) => (
                         <Link key={item.href} to={item.href}
                             className={`p-1.5 px-2.5 relative flex flex-col items-center justify-center ${pathname === item.href ? "font-dot font-bold tracking-wide rounded-4xl bg-accent border border-border-10 " : ""}`}>
                             <i className={`ph ${item.icon} text-2xl`}></i>
-                            {/* <button type='button' className='transition-all duration-300 cursor-pointer relative z-99 flex items-center gap-3 text-[12px] '>
-                                {item.name}
-                            </button> */}
                         </Link>
                     ))}
-                </div>
+                </div> */}
 
-                <div className=' -z-1 border border-border-10 flex items- bg-muted-bg backdrop-blur-xs rounded-full p-0.5'>
-                    {navItemsP.slice(1,4).map((item) => (
+                {/* <div className=' -z-1 border border-border-10 flex bg-muted-bg/80 backdrop-blur-sm rounded-full p-1 w-ful md:w-auto'>
+                    {navItemsP.slice(0,4).map((item) => (
                         <Link key={item.href} to={item.href}
-                            className={`p-1.5 px-2.5 relative flex flex-co gap-1 items-center justify-center ${pathname === item.href ? "font-dot font-bold tracking-wide rounded-4xl bg-accent border border-border-10 " : ""}`}>
-                            <i className={`ph ${item.icon} text-2xl`}></i>
-                            <button type='button' className={`transition-all duration-300 cursor-pointer relative z-99 flex items-center gap-3 text-[12px] ${pathname === item.href ? '':'hidden'}`}>
+                            className={`p-1.5 px-6 relative borde flex w-full flex-col gap-1 items-center justify-center ${pathname === item.href ? "font-dot font-bold tracking-wide rounded-4xl bg-accent border border-border-10 " : ""}`}>
+                            <i className={`ph ${item.icon} text-xl`}></i>
+                            <button type='button' className={`transition-all duration-300 cursor-pointer relative z-99 flex items-center gap-3 text-[11px] leading-2 ${pathname === item.href ? '':''}`}>
                                 {item.name}
                             </button>
                         </Link>
                     ))}
-                </div>
+                </div> */}
 
-                <div className=' -z-1 border border-border-10 flex items- bg-muted-bg backdrop-blur-xs rounded-full p-0.5'>
+                {/* <div className=' -z-1 border border-border-10 flex items- bg-muted-bg backdrop-blur-xs rounded-full p-0.5'>
                     {navItemsP.slice(0, 1).map((item) => (
                         <Link key={item.href} to={item.href}
                             className={`p-1.5 px-2.5 relative flex flex-col items-center justify-center ${pathname === item.href ? "font-dot font-bold tracking-wide rounded-4xl bg-accent border border-border-10 " : ""}`}>
                             <i className={`ph ${item.icon} text-2xl`}></i>
-                            {/* <button type='button' className='transition-all duration-300 cursor-pointer relative z-99 flex items-center gap-3 text-[12px] '>
-                                {item.name}
-                            </button> */}
                         </Link>
                     ))}
-                </div>
+                </div> */}
             </div>
         </nav>
     )

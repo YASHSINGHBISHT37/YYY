@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
 import Marquee from '../components/ui/Marquee'
 
-export default function Test4({ showToggle = true, type = 'password' }) {
+export default function Login({ showToggle = true, type = 'password' }) {
     const [showPassword, setShowPassword] = useState(false)
 
     return (
-        <div className='w-full max-h-screen py-0 bg-bg text-text flex flex-col items-center justify-center -z-1 overflow-hidden'>
+        <div className='w-full max-h-screen py-0 bg-bg text-text flex flex-col items-center justify-center  overflow-hidden'>
             <div className='w-full h-full flex items-center px-30 pr- gap-10'>
 
                 {/* Marquee Ani */}

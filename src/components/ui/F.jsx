@@ -3,9 +3,14 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/
 import std from './../data/std.json'
 import React, { useState } from 'react'
 import AnimatedNumber from '../animations/AnimatedNumber';
+import Login from '../../pages/Login';
+import Marquee from './Marquee';
+import GradeDistribution from '../ipu-result/analysis/GradeDistribution';
+import MyBar from '../ipu-result/analysis/MyBar';
+import OverAllGD from '../ipu-result/analysis/OverAllGD';
 
 
-export default function F() {
+export default function F({ showToggle = true, type = 'password' }) {
     const leaderboard = [
         { enrollmentNo: "03990302024", name: "Yash Singh Bisht", marks: "8202 / 8600", gpa: 8.43, percentage: "95.37%", total: 8202, rank: 1, image: "/profile/boy-1.png" },
         { enrollmentNo: "02780302024", name: "Ananya Verma", marks: "8154 / 8600", gpa: 8.38, percentage: "94.81%", total: 8154, rank: 2, image: "/profile/girl-1.png" },
@@ -77,8 +82,118 @@ export default function F() {
         { rank: 3, name: 'Athira Shaji', cgpa: 9.99, img: 'girl-2.png' }
     ]
     const streams = ['All Streams', 'Engineering', 'Computing', 'Management', 'Law', 'Arts & Media', 'Medical & Sciences', 'Design & Education']
+    const [showPassword, setShowPassword] = useState(false)
+
     return (
         <div className='borde w-full h-full bg-bg mt-20 md:pt-30 flex flex-col justify-center items-center relative'>
+
+            {/* LOGIN */}
+            <div className='md:w-7xl p-4 flex flex-col h-screen pt-18 relative hidden'>
+
+                <div className=' flex items-center justify-center  top-20 left-4 z-99 '>
+                    <h1 className='font-extrabold leading-17 text-7xl tracking-tighter font-dot [word-spacing:-12px] text-accent'>One Click Alway <br /> From Your Result.</h1>
+                </div>
+
+                {/* <div className=' flex flex-col items-center justify-center'>
+                    <h1 className='font-extrabold text-5xl tracking-tighter font-dot [word-spacing:-12px]'>GGSIPU Result Portal</h1>
+                    <h1 className='text-sm text-muted-text tracking-tight'>One Click Alway From Your Result.</h1>
+                </div> */}
+
+                {/* <div className='flex items-center justify-center pr-0 gap-2 opacity-6 absolute'>
+                    <Marquee speedd={3520} />
+                    <Marquee direction='bottom' speedd={4800} />
+                    <Marquee speedd={4000} />
+                    <Marquee direction='left' speedd={3200} />
+                    <Marquee speedd={4578} />   
+                </div> */}
+
+
+                <div className='md:w-md flex flex-col gap-4 borde px-2 '>
+                    {/* Enrollment No. */}
+                    <div >
+                        <h1 className='text-sm font-dot px-2 mb-1.5'>Enrollment Number</h1>
+                        <div className='border border-border-20 rounded-2xl text-sm relative overflow-hidden backdrop-blur-2xl group bg-muted-bg'>
+                            <input className='outline-0 h-full w-full p-3 px-4 z-9 relative' type="text" placeholder='Enter Enrollment Number' />
+                            <div className="w-full aspect-square bg-accent fixed top-30 rounded-full left-0 z-1 blur-[2vh] group-focus-within:top-8 transition-all duration-900 ease-in-out"></div>
+                        </div>
+                    </div>
+
+                    {/* Password */}
+                    <div>
+                        <div className='flex items-center relative justify-between mb-1.5'>
+                            <h1 className='text-sm font-dot px-2'>Password</h1>
+
+                            <div className='relative group/pass flex items-center gap-1'>
+                                <i className="ph ph-info text-sm cursor-pointer text-muted-text"></i>
+                                <p className='text-xs tracking-tight text-muted-text'>Password help</p>
+
+                                <div className='text-xs overflow-hidden text-text  absolute w-xl z-9999 bg-muted-bg backdrop-blur-xl rounded-xl border py-3.5 px-10 border-border-20 bottom-4 left-4 opacity-0 select-none group-active/pass:opacity-100  group-hover/pass:opacity-100 transition-all ease-in-out duration-300 pointer-events-none'>
+                                    <li>Default password is your <b>Father's Full Name</b> in <b>CAPITAL LETTERS</b> with <b>Spaces</b></li>
+                                    <li>Ensure space between words as per registered father's name</li>
+                                    <li>3 Wrong attempts will lead to temporary account lockout. If locked, contact your college examination cell.</li>
+
+                                    <div className="w-full aspect-square bg-[#fe330a]/86 fixed top-17 rounded-full left-0 -z-1 blur-[2vh] group-focus-within:top-0 transition-all duration-900 ease-in-out"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className='border border-border-20 pr-4 rounded-2xl text-sm relative overflow-hidden backdrop-blur-2xl group bg-muted-bg flex items-center'>
+                            <input className='outline-0 h-full w-full p-3 px-4 z-9 relative' type={showToggle ? (showPassword ? 'text' : 'password') : type} placeholder='Enter Password' />
+                            <div className="w-full aspect-square bg-accent fixed top-30 rounded-full left-0 z-1 blur-[2vh] group-focus-within:top-8 transition-all duration-900 ease-in-out"></div>
+                            {showToggle && (
+                                <i onClick={() => setShowPassword((prev) => !prev)}
+                                    className={`ph ${showPassword ? 'ph-eye' : 'ph-eye-closed'} cursor-pointer transition-all duration-900 ease-in-out`}>
+                                </i>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Captch */}
+                    <div className='relative'>
+                        <h1 className='text-sm font-dot px-2 mb-1.5'>Captch</h1>
+                        <div className='flex items-center gap-2'>
+                            <div className='gap-2 grid grid-cols-2 items-center'>
+                                <div className='border border-border-20 rounded-xl relative overflow-hidden backdrop-blur-2xl group bg-muted-bg flex items-center justify-center'>
+                                    <img src="captch.png" className='h-full w-full object-cover' />
+                                </div>
+
+                                <div className='border border-border-20 rounded-2xl text-sm relative overflow-hidden backdrop-blur-2xl group bg-muted-bg'>
+                                    <input className='outline-0 h-full w-full p-3 px-4 z-9 relative' type="text" placeholder='Enter CAPTCH' />
+                                    <div className="w-full aspect-square bg-accent fixed top-30 rounded-full left-0 z-1 blur-[2vh] group-focus-within:top-8 transition-all duration-900 ease-in-out"></div>
+                                </div>
+                            </div>
+
+                            <div className='border border-border-20 rounded-2xl text-lg relative overflow-hidden backdrop-blur-2xl group bg-muted-bg flex items-center justify-center w-14 aspect-square cursor-pointer'>
+                                <i className="ph ph-arrows-clockwise relative z-9"></i>
+                                <div className="w-6 aspect-square bg-accent fixed top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full left-1/2 z-1 blur-[1vh] group-focus-within:top-0 transition-all duration-900 ease-in-out"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h1 className=' text-sm font-dot z-9 text-accent'>Enter the captcha code shown in the image.</h1>
+
+                    {/* Submit */}
+                    <div className=' flex flex-col gap-2 pl-2'>
+                        <label className="flex items-center gap-1 cursor-pointer select-none mt-6">
+                            <input type="checkbox" defaultChecked className="peer sr-only" />
+
+                            <div className="w-3.5 h-3.5 rounded-sm border border-border-20 bg-muted-bg flex items-center justify-center peer-checked:bg-accent peer-checked:border-accent peer-checked:[&>svg]:opacity-100 peer-focus-visible:ring-2 peer-focus-visible:ring-accent transition-all duration-200">
+                                <svg className="w-2.5 h-2.5 text-white opacity-0 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                                    <path d="m5 12 4 4L19 6" />
+                                </svg>
+                            </div>
+
+                            <p className='text-xs'>I agree to the <u className='text-accent/90 underline-offset-1'>Terms</u> and <u className='text-accent/90 underline-offset-1'>Privacy Policy</u></p>
+                        </label>
+
+                        <div className='border border-border-20 text-text rounded-full p-1.5 cursor-pointer active:scale-95 bg-accent/90 text-sm relative overflow-hidden backdrop-blur-2xl group bg-blac transition-all duration-200 ease-in-out'>
+                            <h1 className='text-center text-lg font-dot z-9 relative'>Login</h1>
+                        </div>
+                        <p className='text-center text-xs text-muted-text'>Data is fetched directly from GGSIPU Exam Portal.</p>
+                    </div>
+                </div>
+
+            </div>
 
             {/* RESULT */}
             <div className='w-full md:w-7xl px-4 mb-60  flex flex-col gap-6'>
@@ -152,7 +267,7 @@ export default function F() {
                 <div className='flex gap-2 flex-wrap shrink-'>
                     {semOptions.map((item, i) => (
                         <div key={i} onClick={() => setSelect(item)}
-                            className={` w-fit group p-1 px-2 md:p-1 rounded-xl backdrop-blur-xs overflow-hidden md:px-2 cursor-pointer relative z-9999999 transition-all ease-in-out duration-250 hover:scale-110
+                            className={` w-fit group p-1 px-2 md:p-1 rounded-xl backdrop-blur-xs overflow-hidden md:px-2 cursor-pointer transition-all ease-in-out duration-250 hover:scale-110
                                         ${select === item ? 'bg-accent border-border-10 text-bg' : 'bg-muted-bg dark:border-border-20 border-border-10 border'}`}>
                             <h1 className='text-xs md:text-sm font-dot uppercase tracking-wide whitespace-nowrap relative backdrop-blur-0 z-9'>{item}</h1>
                             <div className="w-full aspect-square bg-accent fixed top-16 rounded-full left-0 z-1 blur-[1vh] group-hover:top-4 transition-all duration-350 ease-in-out"></div>
@@ -176,6 +291,14 @@ export default function F() {
                         </div>
                     ))}
                 </div>
+
+                <OverAllGD/>
+
+            
+
+                <GradeDistribution/>
+
+                <MyBar/>
             </div>
 
             {/* LEADERBOARD */}
@@ -242,24 +365,26 @@ export default function F() {
                         <div className='flex gap-2 flex-wrap'>
                             {semOptions.map((item, i) => (
                                 <div key={i} onClick={() => setSelect(item)}
-                                    className={` w-fit group p-1 px-2 md:p-1 rounded-xl backdrop-blur-xs overflow-hidden md:px-2 cursor-pointer relative z-9999999 transition-all ease-in-out duration-250 hover:scale-110
+                                    className={` w-fit group p-1 px-2 md:p-1 rounded-xl backdrop-blur-xs overflow-hidden md:px-2 cursor-pointer transition-all ease-in-out duration-250 hover:scale-110
                                         ${select === item ? 'bg-accent border-border-10 text-bg' : 'bg-muted-bg dark:border-border-20 border-border-10 border'}`}>
                                     <h1 className='text-xs md:text-sm font-dot uppercase tracking-wide whitespace-nowrap relative backdrop-blur-0 z-9'>{item}</h1>
                                     <div className="w-full aspect-square bg-accent fixed top-16 rounded-full left-0 z-1 blur-[1vh] group-hover:top-4 transition-all duration-350 ease-in-out"></div>
                                 </div>
                             ))}
                         </div>
+
+                        <div className='mt-2'>
+                            <h1>Reset</h1>
+                        </div>
                     </div>
-
-
-
 
                     <Accordion className='flex flex-col gap-2 md:w-5xl w-full'>
                         {leaderboard.map((std, i) => (
                             <AccordionItem
                                 key={std.enrollmentNo}
                                 value={std.enrollmentNo}
-                                className='border border-border-10 rounded-3xl w-full hover:scale-104 data-[expanded]:scale-104 data-[expanded]:my-1 bg-muted-bg pt-3 px-3 md:px-4 transition-all ease-in-out duration-300 cursor-pointer group backdrop-blur-lg relative'>
+                                className={`border border-border-10 rounded-3xl w-full hover:scale-104 data-[expanded]:scale-104 data-[expanded]:my-1 pt-3 px-4 pl-2.5 md:px-4 transition-all ease-in-out duration-300 cursor-pointer group backdrop-blur-lg relative
+                                ${i === 1 ? 'border-border-10 bg-muted-bg' : 'bg-muted-bg'}`}>
 
                                 <AccordionTrigger className="w-full min-w-0 mb-4 cursor-pointer">
                                     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 w-full min-w-0">
@@ -274,7 +399,15 @@ export default function F() {
                                             </div>
 
                                             <div className="flex-1 min-w-0 overflow-hidden text-left">
-                                                <p className="text-xs font-dot text-muted-text md:hidden">#{i + 1} IITM</p>
+                                                <div className='flex items-center gap-1.5'>
+                                                    <p className="text-xs font-dot text-muted-text md:hidden">#{i + 1}</p>
+                                                    <p className="text-xs font-dot text-muted-text md:hidden">IITM</p>
+                                                    <p className="text-xs font-dot text-muted-text md:hidden">BCA</p>
+                                                    {i === 1 && (
+                                                        // <p className="text-[10px] font-dot md:hidden text-accen tracking-widest border border-border-10 rounded-lg bg-bg px-1 pt-0.5">YOU</p>
+                                                        <p className="text-[10px] font-dot md:hidden text-accen tracking-widest border border-border-10 rounded-lg bg-accent px-1.5 pt-0.5 leading-3.5">YOU</p>
+                                                    )}
+                                                </div>
                                                 <h1 className="text-2xl md:text-3xl font-dot font-bold uppercase tracking-tight truncate" title={std.name}>{std.name}</h1>
                                                 <p className="text-sm font-dot text-muted-text hidden md:block">IITM | BCA</p>
                                             </div>
@@ -512,7 +645,7 @@ export default function F() {
                     </div>
 
                 </div>
-            </div> */}
+            </div>  */}
 
             {/* STUDY RESOUCE */}
             < div className="w-full max-w-7xl min-w-0 px-4 mx-auto" >
@@ -558,6 +691,7 @@ export default function F() {
                 </div>
 
             </div >
+
         </div >
     )
 }
