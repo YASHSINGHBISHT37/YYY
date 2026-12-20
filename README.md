@@ -148,7 +148,3 @@ By default, the app runs on `http://localhost:3000`.
 ## License
 
 Licensed under the **Apache License 2.0**.
-#   Y Y Y  
- #   Y Y Y  
- #   Y Y Y  
- 
