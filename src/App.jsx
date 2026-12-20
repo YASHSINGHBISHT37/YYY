@@ -15,12 +15,15 @@ import Leaderboard from './pages/Leaderboard'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import Terms from './pages/Terms'
 
+import ScrollToTop from './ScrollToTop';
 export default function App() {
   return (
     <div className='w-full min-h-screen select-none pt-28'>
       <Nav />
       
       <Routes>
+<ScrollTotop/>
+
         {/* <Route path="/" element={<F />} /> */}
         <Route path="/" element={<Result/>} />
         <Route path="/study-resources" element={<StudyResource />} />
