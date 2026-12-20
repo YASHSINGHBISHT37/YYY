@@ -20,7 +20,7 @@
 
 :root {
   --bg: #ECf1ff;
-  --muted-bg: rgb(0, 0, 0, 0.03);
+  --muted-bg: #00000008;
 
   --text: #121212;
   --accent: #fe330a;
@@ -32,7 +32,7 @@
 
 .dark {
   --bg: rgb(18, 18, 18);
-  --muted-bg: rgba(170, 163, 163, 0.03);
+  --muted-bg: #aaa3a308;
 
   --text: #ECf1ff;
   --accent: #1447e6;

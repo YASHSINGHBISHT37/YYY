@@ -46,6 +46,8 @@ export default function OverAllGD() {
         },
     ]
 
+    const [btn, setBtn] = useState('SGPA')
+
     return (
         <div className='w-full md:w-1/2 min-w-0 h-full'>
 
@@ -64,6 +66,16 @@ export default function OverAllGD() {
                     </div>
                 ))}
             </div> */}
+
+            <div className='border border-border-20 p-[0.5px] rounded-full bg-accent flex w-fit items-center'>
+                <div onClick={() => setBtn('SGPA')} className={`border border-border-20 p-1 px-3 rounded-xl transition-alle ease-in-out duration-150 ${btn === 'SGPA' ? 'bg-bg' : 'border-transparent'}`}>
+                    <h1 className='text-xs'>SGPA</h1>
+                </div>
+
+                <div onClick={() => setBtn('%')} className={`border border-border-20 p-1 px-3 rounded-xl transition-alle ease-in-out duration-150 ${btn === '%' ? 'bg-bg' : 'border-transparent'}`}>
+                    <h1 className='text-xs'>Percentage</h1>
+                </div>
+            </div>
 
             {/* Line Chart */}
             <div className='w-full h-55 md:h-65 mt-4'>

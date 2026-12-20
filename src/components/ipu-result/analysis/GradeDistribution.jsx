@@ -85,13 +85,13 @@ export default function GradeDistribution({ subjects }) {
                             endAngle={-180}
                             enableTracks={true}
                             tracksColor={`${accent}15`}
-                            // enableRadialGrid={false}
-                            // enableCircularGrid={false}
-                            // radialAxisStart={null}
-                            // radialAxisEnd={null}
-                            // circularAxisOuter={null}
+                            enableRadialGrid={false}
+                            enableCircularGrid={false}
+                            radialAxisStart={null}
+                            radialAxisEnd={null}
+                            circularAxisOuter={null}
                             circularAxisInner={null}
-                            // isInteractive={true}
+                            isInteractive={true}
                             animate={true}
                             motionConfig="gentle"
                             tooltip={({ bar }) => (

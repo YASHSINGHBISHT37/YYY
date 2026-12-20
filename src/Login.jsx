@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import Marquee from '../components/ui/Marquee'
+import Marquee from './components/ui/Marquee'
 
 export default function Login({ showToggle = true, type = 'password' }) {
     const [showPassword, setShowPassword] = useState(false)

@@ -71,7 +71,7 @@ export const p = [
     {
         code: "ADCGC",
         name: "Advanced Diploma in Child Guidance and Counselling",
-        semesters: [1, 2, 3, 4, 5, 6],
+        semesters: [1, 2, 3, 4, 5, 6, 7, 8],
         subjects: [
             // Sem 1
             { sem: 1, code: 'BCA101T', name: 'Programming Fundamentals using C' },
