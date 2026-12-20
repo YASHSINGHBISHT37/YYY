@@ -1,8 +1,22 @@
+<div align="center">
+
 # SemCheck
 
 **GGSIPU Semester Results, SGPA/CGPA Analytics, Cohort Leaderboard & Study Resources**
 
-SemCheck is a fast, modern web app and installable PWA built for Guru Gobind Singh Indraprastha University (GGSIPU) students. Fetch your live result from `examweb.ggsipu.ac.in`, inspect interactive performance analytics, compare with peers on a shared leaderboard, print clean provisional marksheets, and browse syllabi, notes, lab manuals, and PYQs — all in one place.
+<p>
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=111113" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Node.js-Express-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js & Express" />
+  <img src="https://img.shields.io/badge/Firebase-Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=111113" alt="Firebase Firestore" />
+  <img src="https://img.shields.io/badge/PWA-Ready-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA Ready" />
+  <img src="https://img.shields.io/badge/License-Apache_2.0-007AFF?style=for-the-badge&logo=apache&logoColor=white" alt="Apache 2.0" />
+</p>
+
+</div>
+
+SemCheck is a fast, modern web app and installable PWA built for **Guru Gobind Singh Indraprastha University (GGSIPU)** students. Fetch your live result from `examweb.ggsipu.ac.in`, inspect interactive performance analytics, compare with peers on a shared leaderboard, print clean provisional marksheets, and browse syllabi, notes, lab manuals, and PYQs — all in one place.
 
 ---
 
@@ -22,7 +36,7 @@ SemCheck is a fast, modern web app and installable PWA built for Guru Gobind Sin
   - **17 Predefined Transparent PNG Avatars** (9 boys, 8 girls) with automatic Indian name-based matching and a built-in picker (`All` / `Girls` / `Boys`) — no photo uploads required.
 - **Study Resources Directory**
   - **75 GGSIPU programmes** across 7 streams (`Engineering`, `Computing`, `Management`, `Law`, `Arts & Media`, `Medical & Sciences`, `Design & Education`).
-  - Instant search across programmes, paper codes, and subjects.
+  - Instant search across programmes, paper codes, and subjects with pixel-font (`Pixelify Sans`) cards.
   - Split-pane reader with semester filters and tabs for **Theory**, **Lab**, **Notes**, **PYQs**, and **Practicals**.
 - **Export & Share**
   - Printable A4 provisional marksheet (Save as PDF via browser print dialog).
@@ -34,6 +48,35 @@ SemCheck is a fast, modern web app and installable PWA built for Guru Gobind Sin
 ---
 
 ## Tech Stack
+
+### Frontend
+<p>
+  <img src="https://img.shields.io/badge/React_19-111113?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite_8-111113?style=flat-square&logo=vite&logoColor=646CFF" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS_v4-111113?style=flat-square&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Motion-111113?style=flat-square&logo=framer&logoColor=FFFFFF" alt="Motion" />
+  <img src="https://img.shields.io/badge/Nivo_Charts-111113?style=flat-square&logo=chartdotjs&logoColor=FF6384" alt="Nivo Charts" />
+  <img src="https://img.shields.io/badge/Lucide_Icons-111113?style=flat-square&logo=lucide&logoColor=F56565" alt="Lucide React" />
+  <img src="https://img.shields.io/badge/Lenis_Scroll-111113?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="Lenis" />
+  <img src="https://img.shields.io/badge/Google_Fonts-111113?style=flat-square&logo=googlefonts&logoColor=4285F4" alt="Google Fonts" />
+</p>
+
+### Backend, Database & Deployment
+<p>
+  <img src="https://img.shields.io/badge/Node.js-111113?style=flat-square&logo=nodedotjs&logoColor=339933" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express-111113?style=flat-square&logo=express&logoColor=FFFFFF" alt="Express" />
+  <img src="https://img.shields.io/badge/Firebase_Firestore-111113?style=flat-square&logo=firebase&logoColor=FFCA28" alt="Firebase Firestore" />
+  <img src="https://img.shields.io/badge/Vercel_Functions-111113?style=flat-square&logo=vercel&logoColor=FFFFFF" alt="Vercel" />
+  <img src="https://img.shields.io/badge/PWA_%26_Workbox-111113?style=flat-square&logo=pwa&logoColor=5A0FC8" alt="PWA & Workbox" />
+</p>
+
+### Tooling & Quality
+<p>
+  <img src="https://img.shields.io/badge/TypeScript-111113?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/ESLint-111113?style=flat-square&logo=eslint&logoColor=4B32C3" alt="ESLint" />
+  <img src="https://img.shields.io/badge/Firebase_Security_Rules-111113?style=flat-square&logo=firebase&logoColor=FFCA28" alt="Firestore Rules" />
+  <img src="https://img.shields.io/badge/npm-111113?style=flat-square&logo=npm&logoColor=CB3837" alt="npm" />
+</p>
 
 | Layer | Technologies |
 | :--- | :--- |
@@ -91,7 +134,7 @@ SemCheck is a fast, modern web app and installable PWA built for Guru Gobind Sin
 ### Prerequisites
 - **Node.js** 18+
 - **npm** (or Bun)
-- A configured Firebase project with Firestore enabled (if deploying your own instance)
+- A configured **Firebase** project with Firestore enabled (if deploying your own instance)
 
 ### Installation
 

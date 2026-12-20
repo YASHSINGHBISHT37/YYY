@@ -9,7 +9,7 @@ import PageNotFound from './pages/PageNotFound'
 import Nav from './components/navigation/Nav'
 import Footer from './components/navigation/Footer'
 
-// import Result from '../pg/Result'
+import Result from './pages/Result'
 import StudyResource from './pages/StudyResource'
 import Leaderboard from './pages/Leaderboard'
 import PrivacyPolicy from './pages/PrivacyPolicy'
@@ -22,7 +22,7 @@ export default function App() {
       
       <Routes>
         {/* <Route path="/" element={<F />} /> */}
-        {/* <Route path="/result" element={<Result/>} /> */}
+        <Route path="/" element={<Result/>} />
         <Route path="/study-resources" element={<StudyResource />} />
         <Route path="/leaderboard" element={<Leaderboard/>} />
         <Route path="/about" element={<About />} />

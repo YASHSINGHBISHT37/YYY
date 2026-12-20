@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
-import std from '../src/components/data/std.json'
-import AnimatedNumber from '../src/components/animations/AnimatedNumber';
-import OverAllGD from '../src/components/ipu-result/analysis/OverAllGD';
-import GradeDistribution from '../src/components/ipu-result/analysis/GradeDistribution';
-import MyBar from '../src/components/ipu-result/analysis/MyBar';
+import std from '../components/data/std.json'
+import AnimatedNumber from '../components/animations/AnimatedNumber';
+import OverAllGD from '../components/ipu-result/analysis/OverAllGD';
+import GradeDistribution from '../components/ipu-result/analysis/GradeDistribution';
+import MyBar from '../components/ipu-result/analysis/MyBar';
 
 
 export default function Result() {
