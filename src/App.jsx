@@ -22,7 +22,7 @@ export default function App() {
       <Nav />
       
       <Routes>
-<ScrollTotop/>
+<ScrollToTop/>
 
         {/* <Route path="/" element={<F />} /> */}
         <Route path="/" element={<Result/>} />
