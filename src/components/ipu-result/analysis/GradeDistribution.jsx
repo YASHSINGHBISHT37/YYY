@@ -109,7 +109,7 @@ export default function GradeDistribution({ subjects }) {
                     </div>
                 </div>
 
-                <div className='md:w-2xl flex flex-col justify-between w-full border rounded-3xl border-border-10 darK:border-border-20 p-4 px-3 bg-muted-bg'>
+                <div className='md:w-2xl flex flex-col justify-between w-full border rounded-3xl border-border-10 darK:border-border-20 p-4 px-3 bg-muted-bg md:bg-bg md:border-0 md:p-0'>
 
                     <div className='px-2'>
                         {GD.map((item, i) => (

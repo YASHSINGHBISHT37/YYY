@@ -2,16 +2,16 @@ import React from 'react'
 
 export default function About() {
     return (
-        < div className="w-full max-w-7xl min-w-0 px-4 mx-auto" >
+        < div className="w-full max-w-6xl min-w-0 px-4 mx-auto" >
 
             {/* Heading */}
-            < div className='' >
-                <h1 className='font-bold text-6xl md:text-9xl tracking-tighter leading-13'>Get to <br /> know us</h1>
-                <p className='text-xmd:text-md tracking-tight mt-2 leading-4 md:leading-4 relative z-2 text-muted-text'>About.</p>
+            < div className='flex justify-between items-end' >
+                <h1 className='font-bold text-6xl md:text-9xl tracking-tighter leading-13 md:leading-28'>Get to <br /> know us</h1>
+                <p className='text-xmd:text-md tracking-tight mt-2 leading-4 md:leading-4 relative z-2 text-muted-text'>About</p>
             </div >
 
             <div className='mt-14'>
-                <p className='text-xs text-muted-text font-reg'>
+                <p className='text-xs text-muted-text font-reg md:text-sm'>
                     Hi, I'm Yash Singh Bisht and I'm a Developer of myResult.
                     I built myResult because I was tired of squinting at the official GGSIPU result portal every semester. Don't get me wrong — the portal works, it gets the job done. But every time I logged in, I'd stare at a table full of numbers with no real sense of how I was actually doing. No SGPA trend, no overall percentage on top, no quick way to see which subjects I aced and which ones I barely scraped through. I'd end up doing the math myself, on a calculator, every single semester.
                     So one evening, instead of complaining about it again, I decided to just build the thing I actually wanted to use.
@@ -20,8 +20,8 @@ export default function About() {
                 </p>
 
                 <div className='mt-10 text-right'>
-                    <h1 className='text-accent font-bold text-sm'>What I’m Trying to Do</h1>
-                    <p className='text-xs text-muted-text'>Keep it simple: fetch your result, show it in a way that actually makes sense, and get out of your way. No ads, no clutter, no forcing you to create seventeen accounts just to see your SGPA.</p>
+                    <h1 className='text-accent font-bold text-sm md:text-lg'>What I’m Trying to Do</h1>
+                    <p className='text-xs md:text-sm text-muted-text'>Keep it simple: fetch your result, show it in a way that actually makes sense, and get out of your way. No ads, no clutter, no forcing you to create seventeen accounts just to see your SGPA.</p>
                 </div>
             </div>
 

@@ -53,26 +53,27 @@ export default function Terms() {
     ]
 
     return (
-        < div className="w-full max-w-7xl min-w-0 px-4 mx-auto" >
+        < div className="w-full max-w-6xl min-w-0 px-4 mx-auto" >
 
             {/* Heading */}
-            < div className='' >
-                <h1 className='font-bold text-6xl md:text-9xl tracking-tighter leading-13'>Terms of Use</h1>
-                <p className='text-xs md:text-md tracking-tight mt-2 leading-3 md:leading-4 relative z-2 text-muted-text'>Updated December 2026</p>
-                <p className='text-xs md:text-md tracking-tight mt-2 leading-3 md:leading-4 relative z-2 text-muted-text'>Please review these terms before using Myresult to look up results, explore study resources, or view cohort rankings.</p>
+            < div className='md:flex items-end justify-between' >
+                <h1 className='font-bold text-6xl md:text-9xl tracking-tighter leading-14 md:leading-26'>Terms of Use</h1>
+                <p className='text-xs md:text-md tracking-tight mt-2 leading-3 md:leading-4 relative z-2 text-muted-text md:text-sm'>Updated December 2026</p>
             </div >
+
+            <p className='text-xs md:text-sm tracking-tight mt-4 leading-3 md:leading-4 relative z-2 text-muted-text'>Please review these terms before using Myresult to look up results, explore study resources, or view cohort rankings.</p>
 
             <div className='mt-16 flex flex-col gap-4 divide-y divide-border-20'>
 
                 {terms.map((item, i) => (
                     <ul className='pb-3 px-2'>
-                        <div className='flex items-center text-sm gap-1 font-bold'>
+                        <div className='flex items-center text-sm gap-1 font-bold md:text-2xl md'>
                             {/* <p>{item.number}</p> */}
-                            <h1 className=''>{item.title}</h1>
+                            <h1 className='md:text-'>{item.title}</h1>
                         </div>
-                        <ol className='pl- mt-1'>
+                        <ol className='pl- mt-1 md:mt-4'>
                             {item.points.map((point, i) => (
-                                <li className='text-muted-text text-xs list-dic leading-4'>{point}</li>
+                                <li className='text-muted-text text-xs md:text-base md:leading-5 list-dic leading-4'>{point}</li>
                             ))}
                         </ol>
                     </ul>

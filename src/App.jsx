@@ -14,7 +14,7 @@ import Login from './Login'
 
 export default function App() {
   return (
-    <div className='w-full min-h-screen select-none pt-28'>
+    <div className='w-full min-h-screen select-none pt-28 bg-bg'>
       <Nav />
 
       <Routes>
@@ -28,7 +28,7 @@ export default function App() {
         <Route path="*" element={<PageNotFound />} />
       </Routes>
 
-      <div className='w-full bg-transparent h-130'></div>
+      {/* <div className='w-full bg-transparent h-130'></div> */}
 
 
       <Footer />

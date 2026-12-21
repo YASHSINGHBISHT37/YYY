@@ -55,7 +55,7 @@ export default function MyBar() {
                     padding={0.20}
                     colors={colors}
                     colorBy="id"
-                    borderRadius={100}
+                    borderRadius={0}
                     axisBottom={{ tickSize: 0, tickPadding: 10, tickRotation: -30, }}
                     axisLeft={{ tickSize: 0, tickValues: 5, }}
                     enableGridY={true}
