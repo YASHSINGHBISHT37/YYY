@@ -18,7 +18,8 @@ export default function App() {
       <Nav />
 
       <Routes>
-        <Route path="/" element={<Result/>} />
+        <Route path="/" element={<Login/>} />
+        <Route path="/result" element={<Result/>} />
         <Route path="/study-resources" element={<StudyResource />} />
         <Route path="/leaderboard" element={<Leaderboard />} />
         <Route path="/about" element={<About />} />
