@@ -4,7 +4,7 @@ import AnimatedNumber from '../animations/AnimatedNumber';
 
 const navItems = [
     // { name: "Home", href: "/" },
-    // { name: "Login", href: "/" },
+    { name: "Login", href: "/" },
     { name: "Result", href: "/result" },
     { name: "Leaderboard", href: "/leaderboard" },
     { name: "Resource", href: "/study-resources" },

@@ -88,3 +88,18 @@ body {
 .animate-fade-in {
   animation: fade-in 0.25s ease-in-out both;
 }
+
+.c1 {
+  /* background: linear-gradient(#fe330a, #fe4416); */
+  animation: c1 3s linear infinite alternate;
+}
+
+@keyframes c1 {
+  0% {
+    transform: translate(-5%, 10%) skew(0deg);
+  }
+
+  100% {
+    transform: translate(5%, -6%) skew(-10deg);
+  }
+}

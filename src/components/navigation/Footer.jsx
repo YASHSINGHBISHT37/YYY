@@ -34,8 +34,8 @@ const footerLinks = [
 
 export default function Footer() {
     return (
-        <div className="relative w-full flex flex-col justify-between p-4">
-            <div className="border border-border-20 bg-muted-bg p-4 rounded-3xl mt-30">
+        <div className="relativ w-full flex flex-col justify-between p-4 fixed bottom-0 left-0 -z-1">
+            <div className="border border-border-20 bg-muted-bg backdrop-blur-3xl p-4 rounded-3xl mt-20 relative">
 
                 <div className="flex gap-2 md:gap-20 justify-around md:justify-end mb-7">
                     {footerLinks.map((item, i) => (
@@ -72,7 +72,11 @@ export default function Footer() {
                         </div>
                     </div>
                 </div>
+
             </div>
+            {/* <div className="bg-transparent c1 blur-sm -z-1 bg-linear-to-t from-accent to-bg w-100 absolute -top-40 left-0 aspect-square rounded-full "></div> */}
+
+
         </div>
     )
 }

@@ -37,7 +37,7 @@ export default function Result() {
         { paperCode: "BCA-212P", subjectName: "DATA SCIENCE LAB", credits: 2, internal: 30, external: 46, total: 76, grade: "A+" }
     ]
     return (
-        <div className='w-full md:w-7xl px-4 flex flex-col gap-6'>
+        <div className='w-full md:w-7xl p-4 rounded-3xl border-b border-border-10 flex flex-col gap-6 bg-bg'>
 
             {/* BTN */}
             <div className='w-full flex items-center justify-between gap-2 tracking-tight text-xs md:text-sm relative'>
@@ -148,7 +148,7 @@ export default function Result() {
             <GradeDistribution />
             <MyBar />
 
-            <div className='w-full borde left-0 backdrop-blur-2xl bg-bg'>
+            <div className='w-full borde left-0 backdrop-blur-2xl bg-b'>
                 <div className='mb-4'>
                     <h1 className='font-bold font-dot tracking-tight text-3xl capitalize '>Semester-Detailed Results</h1>
                     <p className='text-xs md:text-sm text-muted-text'>Showing all {subjects.length} subjects</p>
