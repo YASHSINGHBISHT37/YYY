@@ -53,7 +53,7 @@ export default function Leaderboard() {
     ]
 
     return (
-        <div className='px-4 md:w-7xl relative'>
+        <div className='px-4 w-full max-w-7xl bg-bg relative'>
 
             {/* Heading */}
             <div className=''>
