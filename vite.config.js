@@ -27,12 +27,12 @@ export default defineConfig({
 
         icons: [
           {
-            src: '/black.png',
+            src: '/favicon.png',
             sizes: '192x192',
             type: 'image/png',
           },
           {
-            src: '/black.png',
+            src: '/favicon.png',
             sizes: '512x512',
             type: 'image/png',
           },
