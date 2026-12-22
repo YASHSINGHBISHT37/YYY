@@ -27,7 +27,7 @@ export default defineConfig({
 
         icons: [
           {
-            src: '/black.png',
+            src: '/white.png',
             sizes: '192x192',
             type: 'image/png',
           },
