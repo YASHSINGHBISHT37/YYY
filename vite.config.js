@@ -19,7 +19,7 @@ export default defineConfig({
         description: 'GGSIPU semester results, SGPA/CGPA analytics, printable marksheets, leaderboard, and study resources.',
 
         theme_color: '#fff',
-        background_color: '#121212',
+        background_color: '#fff',
 
         display: 'standalone',
         orientation: 'portrait',
