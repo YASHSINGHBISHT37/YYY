@@ -18,8 +18,8 @@ export default defineConfig({
         short_name: 'myResult',
         description: 'GGSIPU semester results, SGPA/CGPA analytics, printable marksheets, leaderboard, and study resources.',
 
-        theme_color: '#fff',
-        background_color: '#fff',
+        theme_color: '#121212',
+        background_color: '#121212',
 
         display: 'standalone',
         orientation: 'portrait',
@@ -27,12 +27,12 @@ export default defineConfig({
 
         icons: [
           {
-            src: '/favicon.png',
+            src: '/black.png',
             sizes: '192x192',
             type: 'image/png',
           },
           {
-            src: '/favicon.png',
+            src: '/white.png',
             sizes: '512x512',
             type: 'image/png',
           },
