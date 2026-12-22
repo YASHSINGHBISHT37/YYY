@@ -38,25 +38,28 @@ export default function Result() {
     ]
     return (
         <div className='flex items-center justify-center'>
-            <div className='w-full md:w-7xl px-4 rounded-3xl border-b border-border-10 flex flex-col gap-6 bg-bg'>
+            <div className='w-full md:w-7xl px-4 flex flex-col gap-6 bg-bg'>
 
                 {/* BTN */}
-                <div className='w-full flex items-center justify-between gap-2 tracking-tight text-xs md:text-sm relative hidden'>
-                    <div className='flex items-center gap-2 border backdrop-blur overflow-hidden border-border-20 group rounded-xl bg-muted-bg p-1.5 px-3 pr-4 cursor-pointer relative hover:scale-106 transition-all ease-in-out duration-250'>
+                <div className='w-full flex items-center justify-between gap-2 tracking-tight text-xs md:text-sm sticky top-20 z-9999 '>
+                    <div className='flex items-center gap-2 border backdrop-blur-xs overflow-hidden border-border-20 group rounded-xl bg-muted-bg p-1.5 px-3 pr-4 cursor-pointer relative hover:scale-106 transition-all ease-in-out duration-250'>
                         <i className="ph ph-arrow-left text-sm"></i>
                         <h1 className=' relative z-1'>Logout</h1>
                         <div className="w-full aspect-square bg-accent/90 fixed top-16 rounded-full left-0 blur-[1vh] group-hover:top-5 transition-all duration-350 ease-in-out"></div>
                     </div>
 
-                    <div className='flex items-center gap-1 border backdrop-blur overflow-hidden border-border-20 group rounded-xl bg-muted-bg p-1.5 px-2 pl-3 cursor-pointer relative hover:scale-106 transition-all ease-in-out duration-250'>
+                    {/* <h1 className='font-dot font-bold text-xs uppercase border rounded-xl border-border-20 backdrop-blur-xs flex-1 text-center p-1.5 bg-muted-bg'>Ananya Chakarvarty</h1> */}
+
+                    <div className='flex items-center gap-1 border backdrop-blur-xs overflow-hidden border-border-20 group rounded-xl bg-muted-bg p-1.5 px-2 pl-3 cursor-pointer relative hover:scale-106 transition-all ease-in-out duration-250'>
                         <i className="ph ph-download-simple text-sm"></i>
                         <h1 className=' relative z-1'>Export PDF</h1>
                         <i className="ph ph-caret-down text-md ml-2"></i>
                         <div className="w-full aspect-square bg-accent/90 fixed bottom-16 rounded-full left-0 blur-[1vh] group-hover:bottom-4 transition-all duration-350 ease-in-out"></div>
                     </div>
+
                 </div>
 
-                <div className='flex flex-col gap-1 flex-1 hidden'>
+                <div className='flex flex-col gap-1 flex-1'>
                     <div className='flex items-center gap-3'>
                         <p className="relative tracking-tighter text-xs text-muted-text">Rank #1</p>
                     </div>
@@ -76,7 +79,7 @@ export default function Result() {
                     </div>
                 </div>
 
-                <div className='flex justify-between gap-1 w-full mt-10'>
+                <div className='flex justify-between gap-1 w-full hidden'>
                     <div className='flex flex-col gap-1 flex-1'>
                         <div className='flex items-center gap-3'>
                             <p className="relative tracking-tighter text-xs text-muted-text md:text-base">Rank #1</p>
@@ -97,15 +100,15 @@ export default function Result() {
                         </div>
                     </div>
 
-                    <div className='flex items-center flex-col gap-2 tracking-tight text-xs md:text-sm relative'>
-                        <div className='flex items-center gap-2 border backdrop-blur overflow-hidden border-border-20 group rounded-xl bg-muted-bg p-1.5 px-3 pr-4 cursor-pointer relative hover:scale-106 transition-all ease-in-out duration-250'>
+                    <div className='flex items-center flex-col gap-2 tracking-tight text-xs md:text-sm relative w-32 pt-4'>
+                        <div className='flex w-full items-center gap-2 border justify-center backdrop-blur overflow-hidden border-border-20 group rounded-xl bg-muted-bg p-1.5 px-3 pr-4 cursor-pointer relative hover:scale-106 transition-all ease-in-out duration-250'>
                             <i className="ph ph-arrow-left text-sm"></i>
                             <h1 className=' relative z-1'>Logout</h1>
                             <div className="w-full aspect-square bg-accent/90 fixed top-16 rounded-full left-0 blur-[1vh] group-hover:top-5 transition-all duration-350 ease-in-out"></div>
                         </div>
 
-                        <div className='flex items-center gap-1 border backdrop-blur overflow-hidden border-border-20 group rounded-xl bg-muted-bg p-1.5 px-2 pl-3 cursor-pointer relative hover:scale-106 transition-all ease-in-out duration-250'>
-                            <i className="ph ph-download-simple text-sm"></i>
+                        <div className='flex items-center gap-1 w-full border backdrop-blur justify-center overflow-hidden border-border-20 group rounded-xl bg-muted-bg p-1.5 px-2 pl-3 cursor-pointer relative hover:scale-106 transition-all ease-in-out duration-250'>
+                            {/* <i className="ph ph-download-simple text-sm"></i> */}
                             <h1 className=' relative z-1'>Export PDF</h1>
                             <i className="ph ph-caret-down text-md ml-2"></i>
                             <div className="w-full aspect-square bg-accent/90 fixed bottom-16 rounded-full left-0 blur-[1vh] group-hover:bottom-4 transition-all duration-350 ease-in-out"></div>

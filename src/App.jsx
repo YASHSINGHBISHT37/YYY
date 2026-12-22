@@ -14,7 +14,7 @@ import Login from './Login'
 
 export default function App() {
   return (
-    <div className='w-full min-h-screen select-none pt-28 bg-bg'>
+    <div className='w-full min-h-screen select-none pt-26 md:pt-28 bg-bg'>
       <Nav />
 
       <Routes>
