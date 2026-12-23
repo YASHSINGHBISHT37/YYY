@@ -68,6 +68,9 @@ export default function Nav() {
                         <i className={`ph ${theme === 'light' ? 'ph-sun' : 'ph-moon'} transition-transform text-lg duration-200 ease-in-out`} style={{ transform: theme === 'light' ? 'rotate(90deg)' : 'rotate(0deg)' }}></i>
                     </div>
 
+                    <div onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} className="aspect-square flex items-center justify-center border border-border-10 bg-muted-bg p-2 rounded-3xl cursor-pointer">
+                        <i className={`ph ph-download-simple transition-transform text-lg duration-200 ease-in-out`}></i>
+                    </div>
 
                     <div className="relative md:hidden">
 
@@ -77,15 +80,16 @@ export default function Nav() {
                         </button>
 
                         {/* Dropdown Navigation */}
-                        <div className="absolute right-0 top-12 z-[9999999] w-40 flex flex-col items-end gap-1.5">
+                        <div className="absolute right-0 top-12 z-9999999 w-40 flex flex-col items-end gap-1">
                             {navItems.map((item, i) => (
                                 <Link key={item.href} to={item.href} onClick={() => setMenuOpen(false)} style={{ transitionDelay: menuOpen ? `${i * 100}ms` : `${(navItems.length - i - 1) * 50}ms` }}
-                                    className={`text-right rounded-2xl px-2.5 bg-bg backdrop-blur-2xl border border-border-10 dark:border-border-20 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
-                                    ${menuOpen ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto' : 'opacity-0 -translate-y-3 scale-95 pointer-events-none'} ${pathname === item.href ? 'font-dot font-bold text-accent' : 'text-muted-text'}`}>
+                                    className={`text-right rounded-2xl border px-2.5 border-border-10 dark:border-border-20 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] bg-bg
+                                    ${menuOpen ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto bg-bg backdrop-blur-sm' : 'opacity-0 -translate-y-1 scale-95 pointer-events-none'} ${pathname === item.href ? 'font-dot font-bold text-accent' : 'text-muted-text'}`}>
                                     <span className="text-xs">{item.name}</span>
                                 </Link>
                             ))}
                         </div>
+
                     </div>
 
                 </div>
