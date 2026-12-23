@@ -14,8 +14,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
 
       manifest: {
-        name: 'myResult',
-        short_name: 'myResult',
+        name: 'MyResult',
+        short_name: 'MyResult',
         description: 'GGSIPU semester results, SGPA/CGPA analytics, printable marksheets, leaderboard, and study resources.',
 
         theme_color: '#121212',
