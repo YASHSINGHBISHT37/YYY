@@ -9,7 +9,7 @@ export default function StudyResource() {
     const [course, setCourse] = useState(null)
 
     return (
-        < div className="w-full max-w-7xl min-w-0 px-4 mx-auto bg-bg" >
+        < div className="w-full max-w-7xl min-w-0 px-4 mx-auto bg-bg " >
 
             {/* Heading */}
             < div className='' >

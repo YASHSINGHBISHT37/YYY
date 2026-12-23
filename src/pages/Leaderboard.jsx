@@ -229,9 +229,9 @@ export default function Leaderboard() {
                             </div>
                         </div>
 
-                        <div className='w-full grid grid-cols-2 gap-4 md:gap-3 mt-4 '>
+                        <div className='w-full grid grid-cols-2 gap-4 md:gap-3 mt-4'>
                             {details.map((item, i) => (
-                                <div key={item.label ?? i} className='flex flex-col gap-0.5'>
+                                <div key={item.label ?? i} className='flex flex-col gap-0.5  md:pl-6'>
                                     <div className='flex items-center'>
                                         <h1 className='text-xs md:text-sm font-dot text-muted-text uppercase'>{item.label}</h1>
                                         {item.code && (
@@ -257,8 +257,8 @@ export default function Leaderboard() {
                         <div className='flex gap-2 flex-wrap mt-3 '>
                             {semOptions.map((item, i) => (
                                 <div key={i} onClick={() => setSelect(item)}
-                                    className={`border-t border-l border-r w-fit group p-1 px-2 md:p-1 rounded-xl backdrop-blur-xs overflow-hidden md:px-2 cursor-pointer relative z-9999999 transition-all ease-in-out duration-250 hover:scale-110
-                            ${select === item ? 'bg-accent border-border-10 text-bg dark:text-text' : 'bg-muted-bg border-border-10'}`}>
+                                    className={`border-t border-l borde w-fit group p-1 px-2 md:p-1 rounded-xl backdrop-blur-xs overflow-hidden md:px-2 cursor-pointer relative z-9999999 transition-all ease-in-out duration-250 hover:scale-110
+                                    ${select === item ? 'bg-accent border-border-10 text-bg dark:text-text' : 'bg-muted-bg border-border-10'}`}>
                                     <h1 className='text-xs md:text-sm font-dot uppercase tracking-wide whitespace-nowrap relative backdrop-blur-0 z-9'>{item}</h1>
                                     <div className="w-full aspect-square bg-accent fixed top-16 rounded-full left-0 z-1 blur-[1vh] group-hover:top-4 transition-all duration-350 ease-in-out"></div>
                                 </div>
@@ -326,44 +326,44 @@ export default function Leaderboard() {
                 </div>
 
                 <div onClick={() => setCompare(false)} className={`fixed inset-0 z-999999 transition-opacity bg-bg/60 backdrop-blur-xs ease-in-out duration-300 pointer-events-none ${compare ? 'opacity-100' : 'pointer-events-none opacity-0'}`}></div>
-                {compare && (
-                    <div className={`${compare === true ? 'bottom-0 -translate-y-1/2' : '-bottom-150'} transition-all ease-in-out duration-500 fixed w-full left-0 px-4 z-99999999 ${compare === true ? 'bottom-0' : '-bottom-150'}`}>
-                        <div className={`border dark:border-border-20 border-border-20 rounded-4xl pb-6 w-full h-110 bg-bg p-6 pt-4 relative flex flex-col items-center overflow-scroll scrollbar-none`}>
-                            <i onClick={() => setCompare(false)} className='ph ph-x border-t border-l border-border-10 backdrop-blur-xs p-2 rounded-full bg-muted-bg text-muted-text fixed z-99999999 top-44 right-8'></i>
 
-                            <div className='flex flex-col w-full'>
-                                <div className='flex flex-col items-center justify-center px-4'>
-                                    <div className="flex items-center gap-2 min-w-0 w-full">
-                                        <div className="w-16 shrink-0 flex items-center justify-center overflow-hidden relative">
-                                            <img src='profile/girl-3.png' />
-                                        </div>
+                <div className={` transition-all ease-in-out duration-500 fixed w-full left-0 px-4 z-99999999 flex items-center justify-center h-screen ${compare === true ? 'top-0' : 'top-200'}`}>
+                    <div className={`border dark:border-border-20 border-border-20 rounded-4xl pb-6 w-sm h-120 bg-bg p-6 pt-4 relative flex flex-col items-center overflow-scroll scrollbar-none`}>
+                        <i onClick={() => setCompare(false)} className='ph ph-x border-t border-l border-border-10 backdrop-blur-xs p-2 rounded-full bg-muted-bg text-muted-text fixed z-99999999 top- right-8'></i>
 
-                                        <div className="flex-1 min-w-0 overflow-hidden text-left">
-                                            <p className="relative tracking-tighter text-xs text-muted-text">Rank #1</p>
-                                            <h1 className="text-2xl md:text-3xl font-dot font-bold uppercase tracking-tight truncate" title={std.name}>Yash Singh Bisht</h1>
-                                            <p className="text-sm font-dot text-muted-text hidden md:block">IITM | BCA</p>
-                                        </div>
+                        <div className='flex flex-col w-full'>
+                            <div className='flex flex-col items-center justify-center px-4'>
+                                <div className="flex items-center gap-2 min-w-0 w-full">
+                                    <div className="w-16 shrink-0 flex items-center justify-center overflow-hidden relative">
+                                        <img src='profile/girl-3.png' />
                                     </div>
 
-                                    <div className='border-t border-l border-r text-[10px] bg-muted-bg p-0.5 px-1.5 border-border-10 dark:border-border-20 rounded-lg flex items-center gap-1'>
-                                        <i className='ph ph-git-diff'></i>
-                                        <p>Compare</p>
-                                    </div>
-
-                                    <div className="flex items-center gap-2 min-w-0 w-full ">
-                                        <div className="flex-1 min-w-0 overflow-hidden text-right">
-                                            <p className="relative tracking-tighter text-xs text-muted-text">Rank #100</p>
-                                            <h1 className="text-2xl md:text-3xl font-dot font-bold uppercase tracking-tight truncate" title={std.name}>pratham sharma</h1>
-                                            <p className="text-sm font-dot text-muted-text hidden md:block">IITM | BCA</p>
-                                        </div>
-
-                                        <div className="w-16 shrink-0 flex items-center justify-center overflow-hidden relative">
-                                            <img src='profile/girl-3.png' />
-                                        </div>
+                                    <div className="flex-1 min-w-0 overflow-hidden text-left">
+                                        <p className="relative tracking-tighter text-xs text-muted-text">Rank #1</p>
+                                        <h1 className="text-2xl md:text-3xl font-dot font-bold uppercase tracking-tight truncate" title={std.name}>Yash Singh Bisht</h1>
+                                        <p className="text-sm font-dot text-muted-text hidden md:block">IITM | BCA</p>
                                     </div>
                                 </div>
 
-                                {/* <div className='flex items-center justify-center mb-4'>
+                                <div className='border-t border-l border-r text-[10px] bg-muted-bg p-0.5 px-1.5 border-border-10 dark:border-border-20 rounded-lg flex items-center gap-1'>
+                                    <i className='ph ph-git-diff'></i>
+                                    <p>Compare</p>
+                                </div>
+
+                                <div className="flex items-center gap-2 min-w-0 w-full ">
+                                    <div className="flex-1 min-w-0 overflow-hidden text-right">
+                                        <p className="relative tracking-tighter text-xs text-muted-text">Rank #100</p>
+                                        <h1 className="text-2xl md:text-3xl font-dot font-bold uppercase tracking-tight truncate" title={std.name}>pratham sharma</h1>
+                                        <p className="text-sm font-dot text-muted-text hidden md:block">IITM | BCA</p>
+                                    </div>
+
+                                    <div className="w-16 shrink-0 flex items-center justify-center overflow-hidden relative">
+                                        <img src='profile/girl-3.png' />
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* <div className='flex items-center justify-center mb-4'>
                 <div className='border-t border-l border-r text-[10px] bg-muted-bg p-0.5 px-1.5 border-border-10 dark:border-border-20 rounded-lg flex items-center gap-1'>
                     <i className='ph ph-git-diff'></i>
                     <p>Compare</p>
@@ -397,72 +397,71 @@ export default function Leaderboard() {
             </div> */}
 
 
-                                <div className='w-full mt-6 flex flex-col gap-4'>
+                            <div className='w-full mt-6 flex flex-col gap-4'>
 
-                                    <div>
-                                        <div className='flex justify-between items-end'>
-                                            <h1 className='text-xl tracking-tight font-bold font-dot'>9.11</h1>
-                                            <p className='text-xs tracking-tight text-muted-text'>Cumulative CGPA</p>
-                                            <h1 className='text-xl tracking-tight font-bold font-dot'>8.82</h1>
-                                        </div>
-                                        <div className=' py-1 grid grid-cols-2 gap-4'>
-                                            <div className='w-full rounded-full bg-muted-bg h-1 relative overflow-clip border-t border-r border-border-10/50'>
-                                                <div className='w-10 rounded-full bg-accent h-full absolute left-0 top-0'></div>
-                                            </div>
-                                            <div className='w-full rounded-full bg-muted-bg h-1 relative overflow-clip border-b border-l border-border-10/50'>
-                                                <div className='w-30 rounded-full bg-green-600 h-full absolute right-0 top-0'></div>
-                                            </div>
-                                        </div>
+                                <div>
+                                    <div className='flex justify-between items-end'>
+                                        <h1 className='text-xl tracking-tight font-bold font-dot'>9.11</h1>
+                                        <p className='text-xs tracking-tight text-muted-text'>Cumulative CGPA</p>
+                                        <h1 className='text-xl tracking-tight font-bold font-dot'>8.82</h1>
                                     </div>
-
-                                    <div>
-                                        <div className='flex justify-between items-end'>
-                                            <h1 className='text-xl tracking-tight font-bold font-dot'>9.11</h1>
-                                            <p className='text-xs tracking-tight text-muted-text'>Lastest CGPA</p>
-                                            <h1 className='text-xl tracking-tight font-bold font-dot'>8.82</h1>
+                                    <div className=' py-1 grid grid-cols-2 gap-4'>
+                                        <div className='w-full rounded-full bg-muted-bg h-1 relative overflow-clip border-t border-r border-border-10/50'>
+                                            <div className='w-10 rounded-full bg-accent h-full absolute left-0 top-0'></div>
                                         </div>
-                                        <div className=' py-1 grid grid-cols-2 gap-4'>
-                                            <div className='w-full rounded-full bg-muted-bg h-1 relative overflow-clip border-t border-r border-border-10/50'>
-                                                <div className='w-7 rounded-full bg-accent h-full absolute left-0 top-0'></div>
-                                            </div>
-                                            <div className='w-full rounded-full bg-muted-bg h-1 relative overflow-clip border-b border-l border-border-10/50'>
-                                                <div className='w-22 rounded-full bg-green-600 h-full absolute right-0 top-0'></div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div>
-                                        <div className='flex justify-between items-end'>
-                                            <div className='flex items-end gap-2'>
-                                                <h1 className='text-xl tracking-tight font-bold font-dot'>9.11</h1>
-                                                <i className='ph ph-trend-up text-sm pb-1 text-accent'></i>
-                                            </div>
-                                            <p className='text-xs tracking-tight text-muted-text'>Equivalent %</p>
-                                            <div className='flex items-end gap-2'>
-                                                <i className='ph ph-trend-down text-sm pb-1 text-green-600'></i>
-                                                <h1 className='text-xl tracking-tight font-bold font-dot'>6.11</h1>
-                                            </div>
-                                        </div>
-                                        <div className=' py-1 grid grid-cols-2 gap-4'>
-                                            <div className='w-full rounded-full bg-muted-bg h-1 relative overflow-clip border-t border-r border-border-10/50'>
-                                                <div className='w-20 rounded-full bg-accent h-full absolute left-0 top-0'></div>
-                                            </div>
-                                            <div className='w-full rounded-full bg-muted-bg h-1 relative overflow-clip border-b border-l border-border-10/50'>
-                                                <div className='w-18 rounded-full bg-green-600 h-full absolute right-0 top-0'></div>
-                                            </div>
+                                        <div className='w-full rounded-full bg-muted-bg h-1 relative overflow-clip border-b border-l border-border-10/50'>
+                                            <div className='w-30 rounded-full bg-green-600 h-full absolute right-0 top-0'></div>
                                         </div>
                                     </div>
                                 </div>
 
-                                <h1 className='text- font-bold tracking-tight mt-6 pl-2'>Semester SGPA Comparison</h1>
-                                <div className='border border-border-10 rounded-3xl p-4 mt-1 h-60 bg-muted-bg'>
+                                <div>
+                                    <div className='flex justify-between items-end'>
+                                        <h1 className='text-xl tracking-tight font-bold font-dot'>9.11</h1>
+                                        <p className='text-xs tracking-tight text-muted-text'>Lastest CGPA</p>
+                                        <h1 className='text-xl tracking-tight font-bold font-dot'>8.82</h1>
+                                    </div>
+                                    <div className=' py-1 grid grid-cols-2 gap-4'>
+                                        <div className='w-full rounded-full bg-muted-bg h-1 relative overflow-clip border-t border-r border-border-10/50'>
+                                            <div className='w-7 rounded-full bg-accent h-full absolute left-0 top-0'></div>
+                                        </div>
+                                        <div className='w-full rounded-full bg-muted-bg h-1 relative overflow-clip border-b border-l border-border-10/50'>
+                                            <div className='w-22 rounded-full bg-green-600 h-full absolute right-0 top-0'></div>
+                                        </div>
+                                    </div>
                                 </div>
 
+                                <div>
+                                    <div className='flex justify-between items-end'>
+                                        <div className='flex items-end gap-2'>
+                                            <h1 className='text-xl tracking-tight font-bold font-dot'>9.11</h1>
+                                            <i className='ph ph-trend-up text-sm pb-1 text-accent'></i>
+                                        </div>
+                                        <p className='text-xs tracking-tight text-muted-text'>Equivalent %</p>
+                                        <div className='flex items-end gap-2'>
+                                            <i className='ph ph-trend-down text-sm pb-1 text-green-600'></i>
+                                            <h1 className='text-xl tracking-tight font-bold font-dot'>6.11</h1>
+                                        </div>
+                                    </div>
+                                    <div className=' py-1 grid grid-cols-2 gap-4'>
+                                        <div className='w-full rounded-full bg-muted-bg h-1 relative overflow-clip border-t border-r border-border-10/50'>
+                                            <div className='w-20 rounded-full bg-accent h-full absolute left-0 top-0'></div>
+                                        </div>
+                                        <div className='w-full rounded-full bg-muted-bg h-1 relative overflow-clip border-b border-l border-border-10/50'>
+                                            <div className='w-18 rounded-full bg-green-600 h-full absolute right-0 top-0'></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h1 className='text- font-bold tracking-tight mt-6 pl-2'>Semester SGPA Comparison</h1>
+                            <div className='border border-border-10 rounded-3xl p-4 mt-1 h-60 bg-muted-bg'>
                             </div>
 
                         </div>
+
                     </div>
-                )}
+                </div>
             </div >
         </div>
 
