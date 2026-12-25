@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "audit-codebase": {
+      "commit": "d6e3ae8e1d62f09789a6cd303752d58956ee84f5",
+      "computedHash": "11777205302c6c33c506dbf5439181282f825fa7c9e48524dcd812e26abccd57",
+      "skillPath": "skills/audit-codebase/SKILL.md",
+      "source": "koushikxd/Skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -6,7 +6,7 @@ export default function Login({ showToggle = true, type = 'password' }) {
     return (
         <div className=' min-h-full flex flex-col gap-6 items-center relative px-4 bg-bg'>
             <div className=' flex items-center flex-col'>
-                <h1 className='text-[6.5vh] md:text-8xl md:leading-24 text-center leading-14 tracking-tighter font-dot [word-spacing:-12px] font-bold text-transparent bg-linear-to-tr from-accent to-text bg-clip-text'>One Click Alway <br /> From Your Result.</h1>
+                <h1 className='text-[6.5vh] md:text-8xl md:leading-24 text-center leading-14 tracking-tighter font-dot [word-spacing:-12px] font-bold text-transparent bg-linear-to-tr from-accent to-text bg-clip-text'>One Click Away <br /> From Your Result.</h1>
                 <p className='md:w-xl md:leading-4.5 text-center tracking-tight text-xs md:text-sm text-muted-text mt-2 mb-10 md:mb-12'>Connected to Firebase Firestore — enter a synced enrollment number to load the real record, or browse Leaderboard.</p>
             </div>
 
